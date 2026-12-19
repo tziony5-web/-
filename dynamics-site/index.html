@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דינמיקה: המודל שלנו</title>
+<meta name="claude:search" content="אתר לימוד בעברית לקורס דינמיקה: פרקים קצרים לפי הסילבוס עם נוסחאות, שלבי פתרון וטעויות נפוצות, סיכומונים לכל הרצאה, תרגול והקלטת זום, ותרגילי בית ובחנים קודמים. נראה כמו מודל אישי עם ניווט צדדי, ספירה לאחור לבוחן וסימון התקדמות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#10161c);--ink:light-dark(#14202b,#e8eef3);--mute:light-dark(#5a6874,#9aa8b4);
+ --line:light-dark(#e3e8ec,#25313b);--card:light-dark(#f4f7f9,#17212a);
+ --path:light-dark(#0a5cff,#5c95ff);--vec:light-dark(#e6261f,#ff5a4f);--acc:light-dark(#ffb400,#ffc23d);--ok:light-dark(#00a05a,#2fcf86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--path)}
+button,input{font:inherit;color:inherit}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.05em}
+.scroll,pre{overflow-x:auto}
+header{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header b{font-weight:800;font-size:20px}
+header .sp{flex:1}
+#q{width:min(320px,45vw);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+#menu{display:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{border-inline-end:1px solid var(--line);padding:18px 14px;position:sticky;top:64px;align-self:start;max-height:calc(100vh - 64px);overflow:auto}
+nav h4{margin:18px 8px 6px;font-size:13px;color:var(--mute);font-weight:500}
+nav a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover{background:var(--card)}
+nav a.on{background:var(--ink);color:var(--bg)}
+nav a .d{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+nav a .d.y{background:var(--ok)}
+main{padding:24px max(4vw,16px) 64px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:6px 0 12px;font-weight:800}
+h2{font-size:24px;margin:34px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.lead{font-size:18px;color:var(--mute);max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero svg{width:100%;height:auto}
+.count{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
+.count div{background:var(--card);border-radius:12px;padding:12px 16px}
+.count strong{display:block;font-size:34px;line-height:1;color:var(--vec)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:block;background:var(--card);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.tile:hover{border-color:var(--path)}
+.tile small{color:var(--mute);display:block}
+.tile .n{font-weight:800;color:var(--path);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{font-size:14px;padding:4px 10px;border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink)}
+.f{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:8px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.f span{color:var(--mute);font-size:15px}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:6px 40px 6px 0}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--path);color:#fff;font-size:14px;display:grid;place-items:center;font-weight:700}
+ul.warn{padding:0;list-style:none}
+ul.warn li{padding:8px 14px;margin:6px 0;border-inline-start:4px solid var(--vec);background:var(--card);border-radius:6px}
+.done{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ok);background:transparent;font-weight:700;cursor:pointer}
+.done.y{background:var(--ok);color:#fff}
+.rec{background:var(--card);border-radius:12px;padding:16px;margin:12px 0}
+.rec h3 small{color:var(--mute);font-weight:400}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.hit{padding:12px 0;border-bottom:1px solid var(--line)}
+.hit a{font-weight:700}
+mark{background:var(--acc);color:#14202b}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none;position:static;max-height:none;border:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:block}.hero{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.tile{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+ <button id="menu" aria-label="תפריט">תפריט</button>
+ <b>דינמיקה</b><span class="sp"></span>
+ <input id="q" type="search" placeholder="חיפוש בכל החומר" aria-label="חיפוש">
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main id="main"><p>טוען את החומר…</p></main>
+</div>
+<script src="data.js"></script>
+<script src="recordings.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

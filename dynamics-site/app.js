@@ -111,6 +111,7 @@ function listPage(list, kind, title, lead) {
 
 function recCard(r) {
   return `<div class="rec" id="${recId(r)}"><h3>${esc(r.kind)} · ${esc(r.title)} <small>${esc(r.dateText || r.date)}${r.who ? " · " + esc(r.who) : ""}${r.dur ? " · " + esc(r.dur) : ""}</small></h3>
+  ${r.src === "notes" ? `<p class="lead" style="font-size:14px">אין כתוביות להקלטה הזו במודל. הסיכום לפי הרשימות ודפי התרגול של אותו שבוע.</p>` : ""}
   ${r.units && r.units.length ? `<div class="meta">${r.units.map(id => `<a class="chip" href="#unit-${id}">פרק ${unitOf(id).n}</a>`).join("")}</div>` : ""}
   <ul>${(r.summary || []).map(s => `<li>${fm(s)}</li>`).join("")}</ul>
   ${r.key && r.key.length ? `<p><b>לזכור:</b> ${r.key.map(k => `<bdi>${fm(k)}</bdi>`).join(" · ")}</p>` : ""}</div>`;
@@ -120,8 +121,8 @@ const emptyRec = () => `<div class="empty">ההקלטות במודל נמשכו�
 
 function recordings() {
   return `<h1>הקלטות זום</h1><p class="lead">סיכומון קצר לכל הקלטה מ"Course media" במודל, מתוך הכתוביות האוטומטיות. הכתוביות לפעמים משבשות מונחים, אז כל מושג נבדק מול הספר והרשימות.</p>
-  ${R.length ? ["הרצאה", "תרגול"].map(k => `<h2>${k === "הרצאה" ? "הרצאות" : "תרגולים"}</h2>` + R.filter(r => r.kind === k).map(recCard).join("")).join("") : emptyRec()}
-  <p class="lead" style="font-size:14px">אין כתוביות במודל להרצאה של 9.11, לתרגולי אסף 26.10 ו־23.11, לתרגול שחק 18.10 ולשני האוספים של הרצאות אוריאל משנים קודמות.</p>`;
+  ${R.length ? ["הרצאה", "תרגול"].map(k => `<h2>${k === "הרצאה" ? "הרצאות" : "תרגולים"}</h2>` + R.filter(r => r.kind === k).sort((a, b) => b.date.localeCompare(a.date)).map(recCard).join("")).join("") : emptyRec()}
+  <p class="lead" style="font-size:14px">להקלטות בלי כתוביות במודל (הרצאה 9.11 ושלושה תרגולים) יש סיכום לפי הרשימות ודפי התרגול. לשני האוספים של הרצאות אוריאל משנים קודמות אין כתוביות בכלל.</p>`;
 }
 
 function formulas() {
